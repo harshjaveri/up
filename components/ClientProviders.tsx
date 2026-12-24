@@ -1,22 +1,25 @@
 'use client'
-
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import CustomCursor from '@/components/CustomCursor'
-import WhatsAppFloat from '@/components/WhatsAppFloat'
 import LenisProvider from '@/components/LenisProvider'
+import Navbar from '@/components/Navbar'
 import ErrorBoundary from '@/components/ErrorBoundary'
 
-export default function ClientProviders({ children }: { children: React.ReactNode }) {
+/** footer and whatsapp are passed in so they stay server components */
+export default function ClientProviders({ children, footer, whatsapp }: {
+  children: React.ReactNode
+  footer: React.ReactNode
+  whatsapp: React.ReactNode
+}) {
   return (
     <LenisProvider>
-      <CustomCursor />
+      <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-ink focus:px-4 focus:py-3 focus:text-paper">Skip to content</a>
       <Navbar />
-      <ErrorBoundary>
-        <main>{children}</main>
-      </ErrorBoundary>
-      <Footer />
-      <WhatsAppFloat />
+      <div id="shell">
+        <ErrorBoundary>
+          <main id="content" tabIndex={-1} className="outline-none">{children}</main>
+        </ErrorBoundary>
+        {footer}
+        {whatsapp}
+      </div>
     </LenisProvider>
   )
 }

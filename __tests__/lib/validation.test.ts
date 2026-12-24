@@ -4,6 +4,8 @@ import {
   isValidPhone,
   sanitizeString,
   validateContactForm,
+  validateQuoteForm,
+  validateEnquiry,
   sanitizeContactForm,
 } from '@/lib/validation'
 
@@ -115,6 +117,27 @@ describe('validateContactForm', () => {
     const { valid, errors } = validateContactForm({ ...validForm, message: 'x'.repeat(2001) })
     expect(valid).toBe(false)
     expect(errors.message).toBeDefined()
+  })
+})
+
+// ── validateQuoteForm ─────────────────────────────────────
+describe('validateQuoteForm', () => {
+  const quote = { name: 'Ajay Sharma', company: '', phone: '9876543210', email: '', service: 'Banners', message: '10 x 4 ft, two pieces' }
+
+  it('passes without an email', () => {
+    expect(validateQuoteForm(quote)).toEqual({ valid: true, errors: {} })
+  })
+  it('still rejects a malformed email', () => {
+    expect(validateQuoteForm({ ...quote, email: 'nope' }).errors.email).toBeDefined()
+  })
+  it('needs name, phone, service and project details', () => {
+    const { valid, errors } = validateQuoteForm({ ...quote, name: '', phone: '', service: '', message: ' ' })
+    expect(valid).toBe(false)
+    expect(Object.keys(errors).sort()).toEqual(['message', 'name', 'phone', 'service'])
+  })
+  it('validateEnquiry picks the rules for the kind of enquiry', () => {
+    expect(validateEnquiry('quote', quote).valid).toBe(true)
+    expect(validateEnquiry('message', quote).errors.email).toBeDefined()
   })
 })
 

@@ -1,40 +1,40 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
+import { Schibsted_Grotesk } from 'next/font/google'
 import './globals.css'
 import ClientProviders from '@/components/ClientProviders'
+import Footer from '@/components/Footer'
+import WhatsAppFloat from '@/components/WhatsAppFloat'
+import { CITY, COMPANY_NAME, SITE_URL } from '@/lib/constants'
+
+const sans = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-sans', display: 'swap' })
+
+const title = `${COMPANY_NAME}: outdoor advertising and large-format printing`
+const description = `Hoardings, banners, posters, large-format printing and architectural drawing prints from ${COMPANY_NAME}, ${CITY}.`
 
 export const metadata: Metadata = {
-  title: 'Upendra Publicity – Maharashtra\'s Premier Outdoor Advertising Agency',
-  description:
-    'From Chhatrapati Sambhajinagar to every corner of Maharashtra. 60+ years of outdoor advertising excellence — hoardings, railway ads, mall ads, highway & airport advertising.',
+  metadataBase: new URL(SITE_URL),
+  title: { default: title, template: `%s | ${COMPANY_NAME}` },
+  description,
   icons: { icon: '/logo.png' },
-  metadataBase: new URL('https://upendrapublicity.com'),
-  openGraph: {
-    title: 'Upendra Publicity – Maharashtra\'s Premier Outdoor Advertising Agency',
-    description:
-      '60+ years of outdoor advertising excellence across Maharashtra. Hoardings, railway, mall, airport & highway advertising.',
-    siteName: 'Upendra Publicity',
-    locale: 'en_IN',
-    type: 'website',
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  openGraph: { title, description, siteName: COMPANY_NAME, locale: 'en_IN', type: 'website', images: [{ url: '/og.jpg', width: 1200, height: 630 }] },
+  twitter: { card: 'summary_large_image' },
+  robots: { index: true, follow: true },
 }
+
+export const viewport: Viewport = { themeColor: '#F5F4EF' }
+
+// Hides animated elements before first paint, but only if motion is welcome.
+// If the scripts never start, the class is removed and everything shows.
+const motionGate = `if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('motion');setTimeout(function(){window.__motionReady||d.classList.remove('motion')},5000)}`
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-IN" className={sans.variable} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,300&family=DM+Mono:wght@300;400;500&display=swap"
-          rel="stylesheet"
-        />
+        <script dangerouslySetInnerHTML={{ __html: motionGate }} />
       </head>
       <body>
-        <ClientProviders>{children}</ClientProviders>
+        <ClientProviders footer={<Footer />} whatsapp={<WhatsAppFloat />}>{children}</ClientProviders>
       </body>
     </html>
   )

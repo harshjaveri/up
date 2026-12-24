@@ -1,33 +1,37 @@
-'use client'
-import { useEffect } from 'react'
-import HomeBackground from '@/components/home/HomeBackground'
-import HeroSection from '@/components/home/HeroSection'
-import StatsSection from '@/components/home/StatsSection'
-import ServicesSection from '@/components/home/ServicesSection'
-import BrandsMarquee from '@/components/home/BrandsMarquee'
-import WhySection from '@/components/home/WhySection'
-import CtaBanner from '@/components/home/CtaBanner'
+import Hero from '@/components/home/Hero'
+import About from '@/components/home/About'
+import ServicesIndex from '@/components/home/ServicesIndex'
+import SelectedProjects from '@/components/home/SelectedProjects'
+import ContactSection from '@/components/home/ContactSection'
+import Process from '@/components/Process'
+import WhyUs from '@/components/WhyUs'
+import { ADDRESS, COMPANY_NAME, EMAIL, FOUNDED, PHONE_NUMBER, SITE_URL } from '@/lib/constants'
+import { services } from '@/lib/data'
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: COMPANY_NAME,
+  url: SITE_URL,
+  email: EMAIL,
+  ...(PHONE_NUMBER && { telephone: PHONE_NUMBER }),
+  foundingDate: FOUNDED,
+  address: { '@type': 'PostalAddress', streetAddress: ADDRESS, addressLocality: 'Chhatrapati Sambhajinagar', addressRegion: 'Maharashtra', postalCode: '431001', addressCountry: 'IN' },
+  openingHours: 'Mo-Sa 09:30-18:30',
+  makesOffer: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.desc } })),
+}
 
 export default function HomePage() {
-  /* Scroll reveal — observe all .reveal elements on mount */
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('revealed') }),
-      { threshold: 0.1 }
-    )
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
-
   return (
     <>
-      <HomeBackground />
-      <HeroSection />
-      <StatsSection />
-      <ServicesSection />
-      <BrandsMarquee />
-      <WhySection />
-      <CtaBanner />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <Hero />
+      <About />
+      <ServicesIndex />
+      <SelectedProjects />
+      <Process />
+      <WhyUs />
+      <ContactSection />
     </>
   )
 }

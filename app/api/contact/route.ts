@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import type { ContactFormData, ApiResponse } from '@/types'
-import { validateContactForm, sanitizeContactForm } from '@/lib/validation'
+import type { ContactFormData, ApiResponse, EnquiryKind } from '@/types'
+import { validateEnquiry, sanitizeContactForm } from '@/lib/validation'
 import { sendContactEmail } from '@/lib/email'
 import { prisma } from '@/lib/db'
 
@@ -55,8 +55,9 @@ export async function POST(request: NextRequest) {
       message: String(body.message || ''),
     }
 
+    const kind: EnquiryKind = body.kind === 'quote' ? 'quote' : 'message'
     const sanitized = sanitizeContactForm(formData)
-    const { valid, errors } = validateContactForm(sanitized)
+    const { valid, errors } = validateEnquiry(kind, sanitized)
 
     if (!valid) {
       const response: ApiResponse = {
@@ -68,10 +69,12 @@ export async function POST(request: NextRequest) {
     }
 
     // ── Persist to database ──────────────────────────────────────────────
+    let delivered = false
     try {
       await prisma.contactSubmission.create({
         data: { ...sanitized, ip },
       })
+      delivered = true
     } catch (dbError) {
       // Non-fatal — log and continue so email still fires
       console.error('[Contact API] DB write failed:', dbError)
@@ -79,15 +82,25 @@ export async function POST(request: NextRequest) {
 
     // ── Send email notifications ─────────────────────────────────────────
     try {
-      await sendContactEmail(sanitized)
+      await sendContactEmail(sanitized, kind)
+      delivered = true
     } catch (emailError) {
-      // Non-fatal — submission is already saved in DB, just log
+      // Non-fatal if the submission was saved above
       console.error('[Contact API] Email send failed:', emailError)
+    }
+
+    // Neither stored nor emailed: say so, rather than lose the enquiry silently
+    if (!delivered) {
+      const response: ApiResponse = {
+        success: false,
+        message: 'We could not send your enquiry. Please call, email or message us instead.',
+      }
+      return NextResponse.json(response, { status: 503 })
     }
 
     const response: ApiResponse = {
       success: true,
-      message: 'Message received. We will get back to you within 24 hours.',
+      message: 'Enquiry received. We will get back to you soon.',
     }
     return NextResponse.json(response, { status: 200 })
 

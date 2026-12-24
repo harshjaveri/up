@@ -1,105 +1,37 @@
 import Link from 'next/link'
-import Image from 'next/image'
-import { MapPin, Phone, Mail, Clock } from 'lucide-react'
-import { navLinks, footerServices } from '@/lib/data'
-import { ADDRESS, PHONE_NUMBER, EMAIL } from '@/lib/constants'
+import { navLinks, services } from '@/lib/data'
+import { ADDRESS, COMPANY_NAME, EMAIL, FOUNDED, OFFICE_HOURS, PHONE_HREF, PHONE_NUMBER } from '@/lib/constants'
 
 export default function Footer() {
   return (
-    <footer style={{ background: 'rgba(5,8,16,.98)', borderTop: '1px solid rgba(0,191,255,.1)' }}>
-      <div className="max-w-7xl mx-auto px-10 py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-16">
-
-          {/* Brand */}
-          <div className="flex flex-col gap-6">
-            <div className="flex items-center gap-4">
-              <Image src="/logo.png" alt="Upendra Publicity" width={42} height={42} className="logo-square-sm" />
-              <div>
-                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1rem', color: '#fff', letterSpacing: '-.01em' }}>
-                  Upendra Publicity
-                </div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '.65rem', color: 'var(--color-blue-electric)', letterSpacing: '.15em', fontWeight: 600 }}>
-                  Est. 1965 · Maharashtra
-                </div>
-              </div>
-            </div>
-            <p style={{ fontSize: '.85rem', color: 'rgba(255,255,255,0.45)', lineHeight: 1.8, fontWeight: 300, maxWidth: '260px' }}>
-              Maharashtra&apos;s most trusted outdoor advertising agency. 
-              Six decades of building iconic brands across the state.
-            </p>
-          </div>
-
-          {/* Nav */}
-          <div>
-            <div className="section-eyebrow mb-6 text-white/50" style={{ letterSpacing: '0.15em' }}>Navigation</div>
-            <ul className="space-y-3.5">
-              {navLinks.map(l => (
-                <li key={l.label}>
-                  <Link
-                    href={l.href}
-                    style={{ fontSize: '.88rem', color: 'rgba(255,255,255,.5)', fontWeight: 300 }}
-                    className="transition-all duration-300 hover:text-[color:var(--color-blue-electric)] hover:translate-x-1 inline-block"
-                  >
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Services */}
-          <div>
-            <div className="section-eyebrow mb-6 text-white/50" style={{ letterSpacing: '0.15em' }}>Services</div>
-            <ul className="space-y-3.5">
-              {footerServices.map(s => (
-                <li key={s} style={{ fontSize: '.88rem', color: 'rgba(255,255,255,.5)', fontWeight: 300 }}>{s}</li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <div className="section-eyebrow mb-6 text-white/50" style={{ letterSpacing: '0.15em' }}>Contact</div>
-            <ul className="space-y-5">
-              <li className="flex gap-4">
-                <MapPin size={16} className="mt-1 flex-shrink-0" style={{ color: 'var(--color-blue-electric)' }} />
-                <span style={{ fontSize: '.88rem', color: 'rgba(255,255,255,.5)', lineHeight: 1.6, fontWeight: 300 }}>
-                  {ADDRESS.split(', ').map((part, i) => (
-                    <span key={i}>{part}{i === 0 && <br />}</span>
-                  ))}
-                </span>
-              </li>
-              <li className="flex gap-4">
-                <Phone size={16} className="mt-0.5 flex-shrink-0" style={{ color: 'var(--color-blue-electric)' }} />
-                <span style={{ fontSize: '.88rem', color: 'rgba(255,255,255,.5)', fontWeight: 300 }}>{PHONE_NUMBER}</span>
-              </li>
-              <li className="flex gap-4">
-                <Phone size={16} className="mt-0.5 flex-shrink-0" style={{ color: 'var(--color-blue-electric)' }} />
-                <span style={{ fontSize: '.88rem', color: 'rgba(255,255,255,.5)', fontWeight: 300 }}>{PHONE_NUMBER}</span>
-              </li>
-              <li className="flex gap-4">
-                <Mail size={16} className="mt-0.5 flex-shrink-0" style={{ color: 'var(--color-blue-electric)' }} />
-                <span style={{ fontSize: '.88rem', color: 'rgba(255,255,255,.5)', fontWeight: 300 }}>{EMAIL}</span>
-              </li>
-              <li className="flex gap-4">
-                <Clock size={16} className="mt-0.5 flex-shrink-0" style={{ color: 'var(--color-blue-electric)' }} />
-                <span style={{ fontSize: '.88rem', color: 'rgba(255,255,255,.5)', fontWeight: 300 }}>Mon–Sat: 9:30 AM – 6:30 PM</span>
-              </li>
-            </ul>
-          </div>
+    <footer className="on-dark bg-ink text-paper">
+      <div className="wrap grid-12 gap-y-14 pb-16 pt-20 md:pb-28 md:pt-28">
+        <div className="col-span-12 md:col-span-5">
+          <address className="t-h3 not-italic">
+            {ADDRESS}
+            <span className="mt-6 block">
+              {PHONE_NUMBER ? <a className="link !py-0" href={PHONE_HREF}>{PHONE_NUMBER}</a> : <span className="text-olive">Phone number to be added</span>}
+            </span>
+            <span className="mt-2 block"><a className="link !py-0" href={`mailto:${EMAIL}`}>{EMAIL}</a></span>
+          </address>
+          <p className="t-small mt-6 text-paper/70">{OFFICE_HOURS}</p>
         </div>
-
-        <div className="glow-line mb-8" style={{ opacity: 0.3 }} />
-
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '.7rem', color: 'rgba(255,255,255,.25)', letterSpacing: '0.05em' }}>
-            © {new Date().getFullYear()} Upendra Publicity. All rights reserved.
-          </p>
-          <div className="flex items-center gap-6">
-            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '.7rem', color: 'rgba(255,255,255,.25)', letterSpacing: '0.05em' }}>
-              Built for Excellence in Maharashtra
-            </p>
-          </div>
+        <nav aria-label="Services" className="col-span-7 md:col-span-4 md:col-start-7">
+          <ul className="space-y-2">
+            {services.map((s) => <li key={s.slug}><Link className="link link--quiet !py-0" href={`/services#${s.slug}`}>{s.title}</Link></li>)}
+          </ul>
+        </nav>
+        <nav aria-label="Footer" className="col-span-5 md:col-span-2">
+          <ul className="space-y-2">
+            {navLinks.map((l) => <li key={l.href}><Link className="link link--quiet !py-0" href={l.href}>{l.label}</Link></li>)}
+          </ul>
+        </nav>
+      </div>
+      <div className="wrap overflow-hidden">
+        <p aria-hidden="true" className="select-none whitespace-nowrap text-[clamp(2.6rem,12.1vw,13.4rem)] font-medium leading-[.98] tracking-[-.06em] text-olive">{COMPANY_NAME}</p>
+        <div className="rule t-small mt-4 flex flex-wrap justify-between gap-x-8 gap-y-2 py-6 pr-16 text-paper/70 md:pr-24">
+          <p>© {new Date().getFullYear()} {COMPANY_NAME}. Established {FOUNDED}.</p>
+          <Link className="link link--quiet !py-0" href="/privacy">Privacy policy</Link>
         </div>
       </div>
     </footer>

@@ -1,138 +1,113 @@
 'use client'
-import { useState, useEffect } from 'react'
-import Link from 'next/link'
 import Image from 'next/image'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { navLinks } from '@/lib/data'
+import { ADDRESS, COMPANY_NAME, EMAIL, PHONE_HREF, PHONE_NUMBER } from '@/lib/constants'
+import { lockScroll } from '@/lib/scroll'
+import WhatsAppAction from '@/components/ui/WhatsAppAction'
+import logo from '@/public/logo.png'
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
-  const [open, setOpen] = useState(false)
   const pathname = usePathname()
+  const [open, setOpen] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const toggle = useRef<HTMLButtonElement>(null)
 
+  useEffect(() => { setOpen(false); setHidden(false) }, [pathname])
+
+  // Slide away going down the page, return going up
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    window.addEventListener('scroll', onScroll)
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      if (Math.abs(y - last) < 6) return
+      setHidden(y > last && y > 160)
+      last = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // While open: page behind is inert, scroll is locked, Escape closes
+  useEffect(() => {
+    if (!open) return
+    const shell = document.getElementById('shell')
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      toggle.current?.focus()
+    }
+    lockScroll(true)
+    shell?.setAttribute('inert', '')
+    window.addEventListener('keydown', onKey)
+    return () => {
+      lockScroll(false)
+      shell?.removeAttribute('inert')
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
   return (
     <>
-      {/* ── Single fixed navbar ── */}
-      <nav
-        className="fixed top-0 left-0 right-0 z-[900] h-[68px] flex items-center px-10 transition-all duration-500"
-        style={{
-          background: scrolled ? 'rgba(5,8,16,.88)' : 'transparent',
-          backdropFilter: scrolled ? 'blur(24px)' : 'none',
-          borderBottom: scrolled ? '1px solid rgba(0,191,255,.08)' : 'none',
-        }}
+      <header
+        className={`fixed inset-x-0 top-0 z-[60] h-[var(--header)] transition-[transform,background-color] duration-500 ease-studio focus-within:translate-y-0 ${hidden && !open ? '-translate-y-full' : ''} ${open ? 'bg-transparent' : 'bg-paper'}`}
       >
-        {/* Left Section: Logo */}
-        <div className="flex-1 flex justify-start">
-          <Link href="/" className="flex items-center gap-3 flex-shrink-0 group">
-            <Image
-              src="/logo.png"
-              alt="Upendra Publicity"
-              width={40}
-              height={40}
-              className="logo-square"
-            />
-            <div>
-              <div
-                className="leading-tight"
-                style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.05rem', color: '#fff', letterSpacing: '-.01em' }}
-              >
-                Upendra Publicity
-              </div>
-              <div
-                style={{ fontFamily: 'var(--font-mono)', fontSize: '.7rem', color: 'var(--color-blue-electric)', letterSpacing: '.15em', fontWeight: 600, opacity: 0.9 }}
-              >
-                Est. 1965 · Maharashtra
-              </div>
-            </div>
+        <div className="wrap flex h-full items-center justify-between gap-4">
+          <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-3 text-[1.0625rem] font-medium leading-none tracking-[-.02em]">
+            <Image src={logo} alt="" width={40} height={33} className="h-8 w-auto" priority />
+            {COMPANY_NAME}
           </Link>
-        </div>
-
-        {/* Center Section: Main Nav Links */}
-        <div className="hidden lg:flex items-center gap-2">
-          {navLinks.map(link => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="px-5 py-2.5 rounded-full transition-all duration-300"
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontWeight: pathname === link.href ? 600 : 400,
-                fontSize: '.9rem',
-                letterSpacing: '.03em',
-                color: pathname === link.href ? '#fff' : 'rgba(255,255,255,.5)',
-                background: pathname === link.href ? 'rgba(255,255,255,.08)' : 'transparent',
-              }}
-              onMouseEnter={e => {
-                const t = e.currentTarget as HTMLAnchorElement
-                if (pathname !== link.href) { t.style.color = 'rgba(255,255,255,.9)'; t.style.background = 'rgba(255,255,255,.05)' }
-              }}
-              onMouseLeave={e => {
-                const t = e.currentTarget as HTMLAnchorElement
-                if (pathname !== link.href) { t.style.color = 'rgba(255,255,255,.55)'; t.style.background = 'transparent' }
-              }}
+          <div className="flex items-center gap-7 md:gap-10">
+            <Link href="/contact" onClick={() => setOpen(false)} className="link link--quiet !hidden sm:!inline-flex">Request a quote</Link>
+            <button
+              ref={toggle}
+              type="button"
+              className="flex h-11 items-center gap-3"
+              aria-expanded={open}
+              aria-controls="menu"
+              onClick={() => setOpen((v) => !v)}
             >
-              {link.label}
-            </Link>
-          ))}
-        </div>
-
-        {/* Right Section: Get a Quote & Mobile Burger */}
-        <div className="flex-1 flex justify-end items-center gap-6">
-          <Link href="/contact" className="hidden lg:block">
-            <button className="btn-primary" style={{ padding: '12px 28px', fontSize: '.9rem', fontWeight: 600 }}>
-              Get a Quote
+              <span className="grid text-right" aria-live="off">
+                <span className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? 'opacity-0' : ''}`} aria-hidden={open}>Menu</span>
+                <span className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? '' : 'opacity-0'}`} aria-hidden={!open}>Close</span>
+              </span>
+              <span className="relative block h-3 w-7" aria-hidden="true">
+                <span className={`absolute left-0 top-[2px] h-[1.5px] w-full bg-current transition-transform duration-500 ease-studio ${open ? 'translate-y-[4px] rotate-[24deg]' : ''}`} />
+                <span className={`absolute left-0 top-[10px] h-[1.5px] w-full bg-current transition-transform duration-500 ease-studio ${open ? '-translate-y-[4px] -rotate-[24deg]' : ''}`} />
+              </span>
             </button>
-          </Link>
-
-          {/* Mobile burger */}
-          <button
-            className="lg:hidden p-2 rounded-xl transition-all duration-300"
-            style={{ background: 'rgba(0,191,255,.1)', border: '1px solid rgba(0,191,255,.2)', color: 'var(--color-blue-electric)' }}
-            onClick={() => setOpen(!open)}
-          >
-            {open ? <X size={18} /> : <Menu size={18} />}
-          </button>
+          </div>
         </div>
-      </nav>
+      </header>
 
-      {/* Mobile drawer */}
-      <div
-        className="fixed inset-0 z-[800] lg:hidden transition-all duration-500"
-        style={{
-          opacity: open ? 1 : 0,
-          pointerEvents: open ? 'all' : 'none',
-          background: 'rgba(5,8,16,.98)',
-          backdropFilter: 'blur(24px)',
-          transform: open ? 'translateX(0)' : 'translateX(100%)',
-        }}
-      >
-        <div className="flex flex-col items-center justify-center h-full gap-8 pt-20">
-          {navLinks.map(link => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontWeight: 700,
-                fontSize: '2rem',
-                letterSpacing: '-.03em',
-                color: pathname === link.href ? 'var(--color-blue-electric)' : '#fff',
-              }}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <Link href="/contact" onClick={() => setOpen(false)}>
-            <button className="btn-primary mt-4">Get a Quote</button>
-          </Link>
+      <div id="menu" className={`menu fixed inset-0 z-50 overflow-y-auto bg-olive ${open ? 'is-open' : ''}`} data-lenis-prevent>
+        <div className="wrap grid-12 min-h-full content-between gap-y-12 pb-10 pt-[calc(var(--header)+4vh)]">
+          <nav aria-label="Main" className="col-span-12 lg:col-span-8">
+            <ul>
+              {navLinks.map((link, i) => (
+                <li key={link.href} data-item style={{ '--i': i } as React.CSSProperties}>
+                  <Link
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={pathname === link.href ? 'page' : undefined}
+                    className="link link--quiet !py-0 text-[clamp(3rem,min(13.5vw,14.2vh),8.5rem)] font-medium leading-[1.04] tracking-[-.05em]"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="col-span-12 flex flex-col items-start gap-6 lg:col-span-4 lg:self-end" data-item style={{ '--i': navLinks.length } as React.CSSProperties}>
+            <address className="not-italic leading-relaxed">
+              {ADDRESS}<br />
+              {PHONE_NUMBER && <><a className="link link--quiet !py-0" href={PHONE_HREF}>{PHONE_NUMBER}</a><br /></>}
+              <a className="link link--quiet !py-0" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            </address>
+            <WhatsAppAction />
+          </div>
         </div>
       </div>
     </>

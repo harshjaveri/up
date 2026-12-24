@@ -1,4 +1,4 @@
-import type { ContactFormData, ContactFormErrors } from '@/types'
+import type { ContactFormData, ContactFormErrors, EnquiryKind } from '@/types'
 
 // ── Validation Helpers ──
 export const isValidEmail = (email: string): boolean =>
@@ -44,6 +44,22 @@ export function validateContactForm(
     errors,
   }
 }
+
+/** Quote requests: name, phone, service and project details. Email is optional. */
+export function validateQuoteForm(
+  form: ContactFormData
+): { valid: boolean; errors: ContactFormErrors } {
+  const { errors } = validateContactForm(form)
+
+  if (!form.email.trim()) delete errors.email
+  if (!form.service.trim()) errors.service = 'Choose a service'
+  if (!form.message.trim()) errors.message = 'Tell us a little about the project'
+
+  return { valid: Object.keys(errors).length === 0, errors }
+}
+
+export const validateEnquiry = (kind: EnquiryKind, form: ContactFormData) =>
+  kind === 'quote' ? validateQuoteForm(form) : validateContactForm(form)
 
 /** Sanitize all form fields */
 export function sanitizeContactForm(form: ContactFormData): ContactFormData {

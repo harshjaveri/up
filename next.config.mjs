@@ -3,10 +3,8 @@ const nextConfig = {
   output: 'standalone',
   poweredByHeader: false,
   images: {
-    remotePatterns: [
-      { protocol: 'https', hostname: 'images.pexels.com' },
-      { protocol: 'https', hostname: 'images.unsplash.com' },
-    ],
+    formats: ['image/avif', 'image/webp'],
+    qualities: [75, 82, 85],
   },
   async headers() {
     return [
@@ -30,9 +28,9 @@ const nextConfig = {
             value: [
               "default-src 'self'",
               "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
-              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-              "font-src 'self' https://fonts.gstatic.com",
-              "img-src 'self' data: blob: https://images.pexels.com https://images.unsplash.com",
+              "style-src 'self' 'unsafe-inline'",
+              "font-src 'self'",
+              "img-src 'self' data: blob:",
               "media-src 'self'",
               "frame-src https://www.google.com",
               "connect-src 'self'",
