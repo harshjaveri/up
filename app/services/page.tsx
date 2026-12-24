@@ -9,7 +9,7 @@ import { servicesDetailed } from '@/lib/data'
 
 export const metadata: Metadata = {
   title: 'Services',
-  description: 'End-to-end outdoor advertising services — from concept and printing to installation and campaign analytics. One partner for all your outdoor needs.',
+  description: 'End-to-end outdoor advertising services — from concept to installation and campaign analytics. One partner for all your outdoor needs.',
   alternates: { canonical: '/services' },
 }
 
@@ -17,7 +17,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader title="Our Services">
-        End-to-end outdoor advertising services — from concept and printing to installation and campaign analytics. One partner for all your outdoor needs.
+        End-to-end outdoor advertising services — from concept to installation and campaign analytics. One partner for all your outdoor needs.
       </PageHeader>
 
       {servicesDetailed.map((s, i) => {

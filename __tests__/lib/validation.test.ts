@@ -122,7 +122,7 @@ describe('validateContactForm', () => {
 
 // ── validateQuoteForm ─────────────────────────────────────
 describe('validateQuoteForm', () => {
-  const quote = { name: 'Ajay Sharma', company: '', phone: '9876543210', email: '', service: 'Banners', message: '10 x 4 ft, two pieces' }
+  const quote = { name: 'Ajay Sharma', company: '', phone: '9876543210', email: '', service: 'Mall Advertising', message: 'Two weeks in Pune' }
 
   it('passes without an email', () => {
     expect(validateQuoteForm(quote)).toEqual({ valid: true, errors: {} })

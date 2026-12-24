@@ -54,7 +54,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <WhyUs title="What Drives Everything We Do" items={values} picture={images.posters} />
+      <WhyUs title="What Drives Everything We Do" items={values} picture={images.panels} />
       <CallToAction
         title="Partner With Maharashtra's Best"
         text="Join 200+ brands who trust Upendra Publicity with their outdoor presence."

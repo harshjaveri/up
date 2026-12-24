@@ -45,7 +45,7 @@ export const brands: string[] = [
 // ── Home Page — Why Upendra ──
 export const whyPoints: string[] = [
   'Exclusive premium locations across Maharashtra',
-  'End-to-end campaign management & printing',
+  'End-to-end campaign management',
   'Verified footfall data for every location',
   'Real-time campaign monitoring & reporting',
 ]
@@ -70,7 +70,7 @@ export const timeline: TimelineEvent[] = [
   {
     year: '2003',
     title: 'Infrastructure Upgrade',
-    desc: 'Introduced digital-grade backlit hoardings and large-format vinyl printing. First mall advertising partnerships in Aurangabad.',
+    desc: 'Introduced digital-grade backlit hoardings. First mall advertising partnerships in Aurangabad.',
   },
   {
     year: '2015',
@@ -101,7 +101,7 @@ export const servicesDetailed: ServiceDetailed[] = [
     image: images.unipole,
     tag: 'Most Popular',
     desc: 'Our flagship offering — massive 40×20 ft to 60×30 ft unipole and structure hoardings at Maharashtra\'s highest-footfall locations. Illuminated and non-illuminated options available.',
-    features: ['Premium backlit vinyl printing', 'Structural fabrication & installation', 'Monthly site verification photos', 'Footfall certification available'],
+    features: ['Premium backlit displays', 'Structural fabrication & installation', 'Monthly site verification photos', 'Footfall certification available'],
     locations: '180+ prime hoarding locations',
   },
   {
@@ -153,27 +153,17 @@ export const servicesDetailed: ServiceDetailed[] = [
     slug: 'station',
     title: 'Railway Station Ads',
     option: 'Railway Station Ads',
-    image: images.posters,
+    image: images.panels,
     desc: 'Comprehensive advertising across station premises — from platform edges to enquiry counters. High repeat exposure for commuter-targeted campaigns.',
     features: ['Platform edge boards', 'Enquiry & booking counter boards', 'Station entrance archways', 'Retiring room display panels'],
     locations: '14 stations, 28 formats',
-  },
-  {
-    slug: 'printing',
-    title: 'Hoarding Printing Services',
-    option: 'Hoarding Printing',
-    image: images.printer,
-    tag: 'In-House',
-    desc: 'Full in-house large-format printing facility. Vinyl, flex, digital, and canvas options with colour-accurate proofing. 72-hour print-to-install turnaround.',
-    features: ['Large-format digital UV printing', 'Backlit vinyl & frontlit flex', 'Solvent & eco-solvent inks', '72-hr turnaround guarantee'],
-    locations: 'In-house production unit, Aurangabad',
   },
 ]
 
 // ── Services Page — Process ──
 export const processSteps: ProcessStep[] = [
   { step: '01', title: 'Site Selection', desc: 'We identify locations based on your target audience, geography, and campaign objectives.' },
-  { step: '02', title: 'Creative Production', desc: 'Our in-house print facility produces campaign materials with colour-accurate proofing.' },
+  { step: '02', title: 'Creative Production', desc: 'We produce your campaign creative, ready for installation.' },
   { step: '03', title: 'Installation', desc: 'Professional installation team deploys your campaign within the committed timeline.' },
   { step: '04', title: 'Monitoring', desc: 'Regular photo reports and footfall data delivered to your dashboard throughout the campaign.' },
 ]
@@ -187,7 +177,6 @@ export const serviceOptions: string[] = [
   'Highway Advertising',
   'City Advertising',
   'Railway Station Ads',
-  'Hoarding Printing',
   'Other / Multiple',
 ]
 

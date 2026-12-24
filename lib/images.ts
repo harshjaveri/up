@@ -3,8 +3,7 @@
 // Static imports give each file a hashed URL, so browsers never show a stale one.
 import unipole from '@/assets/images/hero.webp'
 import highway from '@/assets/images/outdoor.webp'
-import printer from '@/assets/images/large.webp'
-import posters from '@/assets/images/posters.webp'
+import panels from '@/assets/images/panels.webp'
 import banners from '@/assets/images/banners.webp'
 import platform from '@/assets/images/station.webp'
 import shelter from '@/assets/images/shelter.webp'
@@ -15,8 +14,7 @@ import type { Picture } from '@/types'
 export const images = {
   unipole:   { src: unipole,   alt: 'Model of a large olive Upendra Publicity hoarding on a single column between office blocks' },
   highway:   { src: highway,   alt: 'Model of four hoardings receding along one side of a highway' },
-  printer:   { src: printer,   alt: 'Model of a roll-fed printer with a wide printed sheet running out across the floor' },
-  posters:   { src: posters,   alt: 'Model of five framed posters in a row on a concrete wall, with people for scale' },
+  panels:    { src: panels,    alt: 'Model of five framed display panels in a row on a concrete wall, with people for scale' },
   banners:   { src: banners,   alt: 'Model of tall vertical banners hung between the columns of a building' },
   platform:  { src: platform,  alt: 'Model of a railway platform at night lined with backlit panels' },
   shelter:   { src: shelter,   alt: 'Model of a bus shelter with a wide panel at the back and a portrait panel at the side' },
