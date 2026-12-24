@@ -5,24 +5,24 @@ import Action from '@/components/ui/Action'
 import PageHeader from '@/components/ui/PageHeader'
 import Photo from '@/components/ui/Photo'
 import WhatsAppAction from '@/components/ui/WhatsAppAction'
-import { services } from '@/lib/data'
+import { servicesDetailed } from '@/lib/data'
 
 export const metadata: Metadata = {
   title: 'Services',
-  description: 'Outdoor advertising, large-format printing, posters, banners, and architectural and CAD drawing prints from Upendra Publicity.',
+  description: 'End-to-end outdoor advertising services — from concept and printing to installation and campaign analytics. One partner for all your outdoor needs.',
   alternates: { canonical: '/services' },
 }
 
 export default function ServicesPage() {
   return (
     <>
-      <PageHeader title="Five ways to put ink in public.">
-        Take one service or the whole chain. Every quote is based on size, material and where the work will go.
+      <PageHeader title="Our Services">
+        End-to-end outdoor advertising services — from concept and printing to installation and campaign analytics. One partner for all your outdoor needs.
       </PageHeader>
 
-      {services.map((s, i) => {
+      {servicesDetailed.map((s, i) => {
         const flip = i % 2 === 1
-        const landscape = s.image.src.width > s.image.src.height
+        const landscape = typeof s.image.src === 'string' || s.image.src.width > s.image.src.height
         return (
           <section key={s.slug} id={s.slug} className="wrap" aria-labelledby={`${s.slug}-title`}>
             <div className="rule grid-12 gap-y-10 py-14 md:py-24">
@@ -36,19 +36,13 @@ export default function ServicesPage() {
               <div className={`col-span-12 flex flex-col md:col-span-5 ${flip ? 'md:col-start-1' : landscape ? 'md:col-start-8 md:pl-8' : 'md:col-start-7'}`}>
                 <h2 id={`${s.slug}-title`} className="t-h2 !text-[clamp(2.2rem,3.9vw,4.2rem)]" data-reveal>{s.title}</h2>
                 <p className="mt-6 max-w-[42ch] text-[1.1875rem]" data-reveal>{s.desc}</p>
-                <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 md:mt-14" data-reveal>
-                  {[['What is included', s.includes], ['Formats', s.formats]].map(([title, items]) => (
-                    <div key={title as string}>
-                      <h3 className="font-medium">{title}</h3>
-                      <ul className="t-small mt-3 text-mute">
-                        {(items as string[]).map((item) => <li key={item} className="rule py-2">{item}</li>)}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
+                <ul className="mt-10 grid gap-x-6 sm:grid-cols-2 md:mt-12" data-reveal>
+                  {s.features.map((f) => <li key={f} className="rule py-3">{f}</li>)}
+                </ul>
+                <p className="rule pt-3 text-moss" data-reveal>{s.locations}{s.tag && ` · ${s.tag}`}</p>
                 <div className="mt-10 flex flex-wrap gap-3" data-reveal>
-                  <Action href={`/contact?service=${encodeURIComponent(s.title)}`}>Request a quote</Action>
-                  <WhatsAppAction message={`Hello, I would like to ask about ${s.title.toLowerCase()}.`} />
+                  <Action href={`/contact?service=${encodeURIComponent(s.option)}`}>Get a Free Quote</Action>
+                  <WhatsAppAction message={`Hello, I'm interested in ${s.title} with Upendra Publicity.`} />
                 </div>
               </div>
             </div>
@@ -57,7 +51,11 @@ export default function ServicesPage() {
       })}
 
       <Process />
-      <CallToAction title="Have a file ready? Send us the size and we will price it." />
+      <CallToAction
+        title="Ready to Launch Your Campaign?"
+        text="Get a customised proposal with site recommendations, footfall data, and transparent pricing in 24 hours."
+        action="Request a Proposal"
+      />
     </>
   )
 }

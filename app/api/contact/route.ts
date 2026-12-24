@@ -100,7 +100,7 @@ export async function POST(request: NextRequest) {
 
     const response: ApiResponse = {
       success: true,
-      message: 'Enquiry received. We will get back to you soon.',
+      message: 'Message received. We will get back to you within 24 hours.',
     }
     return NextResponse.json(response, { status: 200 })
 

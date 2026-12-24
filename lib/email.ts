@@ -58,7 +58,7 @@ export async function sendContactEmail(data: ContactFormData, kind: EnquiryKind 
     html: `
       <div style="font-family:sans-serif;max-width:600px;margin:0 auto">
         <h2 style="color:#171717">Thank you, ${data.name}!</h2>
-        <p>We have received your enquiry about <strong>${data.service || 'our services'}</strong> and will get back to you soon.</p>
+        <p>We have received your enquiry about <strong>${data.service || 'our services'}</strong> and will get back to you within <strong>24 hours</strong>.</p>
         ${PHONE_NUMBER ? `<p style="color:#666">If it is urgent, call us at <a href="${PHONE_HREF}">${PHONE_NUMBER}</a>.</p>` : ''}
         <hr style="border:none;border-top:1px solid #eee;margin:24px 0" />
         <p style="font-size:12px;color:#999">

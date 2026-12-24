@@ -2,22 +2,25 @@ import type { Metadata } from 'next'
 import CallToAction from '@/components/CallToAction'
 import ProjectGallery from '@/components/ProjectGallery'
 import PageHeader from '@/components/ui/PageHeader'
-import { projects, projectsNote } from '@/lib/data'
 
 export const metadata: Metadata = {
-  title: 'Projects',
-  description: 'Hoardings, platform panels, banners, posters and drawing sets by Upendra Publicity, browsable by service.',
+  title: 'Our Work',
+  description: 'Browse campaign photos by category: hoardings, railway, mall, airport, highway and city advertising across Maharashtra.',
   alternates: { canonical: '/media' },
 }
 
-export default function ProjectsPage() {
+export default function MediaPage() {
   return (
     <>
-      <PageHeader title="Projects">{projectsNote || undefined}</PageHeader>
-      <section className="wrap pb-[clamp(88px,13vw,208px)]" aria-label="Project gallery">
-        <ProjectGallery projects={projects} filterable />
+      <PageHeader title="Our Work">Browse real campaign photos by category. Each location listed with its exact address.</PageHeader>
+      <section className="wrap pb-[clamp(88px,13vw,208px)]" aria-label="Gallery">
+        <ProjectGallery />
       </section>
-      <CallToAction title="Planning something similar?" />
+      <CallToAction
+        title="Let's Put Your Brand On the Map"
+        text="Customised proposal with verified locations, footfall data, and transparent pricing — in 24 hours."
+        action="Get a Free Quote"
+      />
     </>
   )
 }

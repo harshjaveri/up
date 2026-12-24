@@ -7,8 +7,8 @@ export default function ContactSection() {
       <div className="wrap grid-12 gap-y-14">
         <div className="col-span-12 flex flex-col justify-between gap-12 lg:col-span-5">
           <div data-reveal>
-            <h2 id="quote-heading" className="t-h2">Tell us the size. We will tell you the cost.</h2>
-            <p className="mt-6 max-w-sm">If you do not know the size yet, describe where it will go and how far away people will be.</p>
+            <h2 id="quote-heading" className="t-h2">Let&apos;s Put Your Brand On the Map</h2>
+            <p className="mt-6 max-w-sm">Customised proposal with verified locations, footfall data, and transparent pricing — in 24 hours.</p>
           </div>
           <div data-reveal><ContactDetails /></div>
         </div>

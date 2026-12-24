@@ -53,7 +53,7 @@ export function validateQuoteForm(
 
   if (!form.email.trim()) delete errors.email
   if (!form.service.trim()) errors.service = 'Choose a service'
-  if (!form.message.trim()) errors.message = 'Tell us a little about the project'
+  if (!form.message.trim()) errors.message = 'Tell us about your campaign'
 
   return { valid: Object.keys(errors).length === 0, errors }
 }

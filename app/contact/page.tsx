@@ -6,8 +6,8 @@ import WhatsAppAction from '@/components/ui/WhatsAppAction'
 import { CITY, MAPS_EMBED_URL } from '@/lib/constants'
 
 export const metadata: Metadata = {
-  title: 'Contact and quotes',
-  description: `Request a quote for outdoor advertising, large-format printing, posters, banners or architectural drawings in ${CITY}.`,
+  title: 'Contact',
+  description: 'Share your brief and get a tailored outdoor advertising proposal within 24 hours, including site recommendations and transparent pricing.',
   alternates: { canonical: '/contact' },
 }
 
@@ -16,13 +16,15 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <PageHeader title="Request a quote" />
+      <PageHeader title="Let's Build Your Campaign">
+        Share your brief and we&apos;ll respond with a tailored outdoor advertising proposal — including site recommendations and transparent pricing — within 24 hours.
+      </PageHeader>
       <section className="wrap grid-12 gap-y-20 pb-[clamp(88px,11vw,176px)]" aria-label="Enquiry">
         <div className="col-span-12 lg:col-span-7" data-reveal>
           <EnquiryForm switchable defaultService={typeof service === 'string' ? service : ''} />
         </div>
         <div className="col-span-12 lg:col-span-4 lg:col-start-9" data-reveal>
-          <h2 className="t-h3 mb-6">Or reach us directly</h2>
+          <h2 className="t-h3 mb-6">Contact Information</h2>
           <ContactDetails />
           <WhatsAppAction className="mt-8" />
         </div>

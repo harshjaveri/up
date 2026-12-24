@@ -1,6 +1,6 @@
 # Upendra Publicity website
 
-Marketing site for Upendra Publicity: outdoor advertising, large-format printing, posters, banners, and architectural/CAD printing. Next.js App Router, TypeScript, Tailwind CSS.
+Marketing site for Upendra Publicity, Maharashtra outdoor advertising. Next.js App Router, TypeScript, Tailwind CSS.
 
 ## Before going live
 
@@ -9,10 +9,8 @@ Marketing site for Upendra Publicity: outdoor advertising, large-format printing
 | WhatsApp number (buttons stay hidden until it is real) | `NEXT_PUBLIC_WHATSAPP_PHONE` |
 | Phone number ("To be added" until it is real) | `NEXT_PUBLIC_PHONE_NUMBER` |
 | SMTP login and/or a production database. With neither, the form tells visitors it could not send | `SMTP_*`, `ADMIN_EMAIL`, `DATABASE_URL` |
-| Real photographs in place of the rendered scale models | `assets/images/`, alt text in `lib/images.ts` |
-| Client, location and year for each project | `projects` in `lib/data.ts` |
-| Company figures, client names and history. Hidden until checked | `showCompanyRecord` in `lib/data.ts` |
-| Service lists and company copy: read through for accuracy | `lib/data.ts` |
+| Real campaign photographs. `mediaCategories` still points at Pexels stock photos | `lib/data.ts` |
+| Rendered scale models used as design pictures, if real photographs are preferred | `assets/images/`, `lib/images.ts` |
 
 ## Design system
 
@@ -105,14 +103,14 @@ DATABASE_URL="file:./dev.db"
 
 ## Pages
 
-Home `/`, Services `/services`, Projects `/media`, About `/about`, Contact `/contact`, Privacy `/privacy`.
+Home `/`, Services `/services`, Media `/media`, About `/about`, Contact `/contact`, Privacy `/privacy`.
 
 ## Enquiry form
 
-- **Quote request:** name, phone, service, project details. Email optional.
+- **Quote request:** name, phone, service, message / brief. Email optional.
 - **General message:** name, phone, email. Company and message optional.
 - Posts to `/api/contact`: validated and rate limited, saved with Prisma, emailed with Nodemailer. If neither storage nor email works the API returns 503 and the visitor is told.
-- `/contact?service=Banners` preselects a service.
+- `/contact?service=Mall%20Advertising` preselects a service.
 
 Before local use, create the database once: `npx prisma db push`.
 

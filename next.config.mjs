@@ -4,6 +4,7 @@ const nextConfig = {
   poweredByHeader: false,
   images: {
     formats: ['image/avif', 'image/webp'],
+    remotePatterns: [{ protocol: 'https', hostname: 'images.pexels.com' }],
     qualities: [75, 82, 85],
   },
   async headers() {
@@ -30,7 +31,7 @@ const nextConfig = {
               "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
               "style-src 'self' 'unsafe-inline'",
               "font-src 'self'",
-              "img-src 'self' data: blob:",
+              "img-src 'self' data: blob: https://images.pexels.com",
               "media-src 'self'",
               "frame-src https://www.google.com",
               "connect-src 'self'",

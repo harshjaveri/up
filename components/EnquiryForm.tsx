@@ -82,14 +82,14 @@ export default function EnquiryForm({ switchable = false, defaultService = '' }:
   if (status === 'sent') {
     return (
       <div className="rule pt-8">
-        <h3 ref={doneRef} tabIndex={-1} className="t-h2 outline-none">Thank you. We have your enquiry.</h3>
-        <p className="mt-6 max-w-md">We will read it and get back to you on the number you gave.</p>
+        <h3 ref={doneRef} tabIndex={-1} className="t-h2 outline-none">Message Received!</h3>
+        <p className="mt-6 max-w-md">Thank you for reaching out. Our team will get back to you with a tailored proposal within 24 hours.</p>
         <button
           type="button"
           className="btn mt-10"
           onClick={() => { setForm(empty); setErrors({}); setStatus('idle') }}
         >
-          <span>Send another</span><Arrow />
+          <span>Send Another Message</span><Arrow />
         </button>
       </div>
     )
@@ -119,7 +119,7 @@ export default function EnquiryForm({ switchable = false, defaultService = '' }:
       {switchable && (
         <fieldset className="mb-12 flex border border-ink">
           <legend className="sr-only">Type of enquiry</legend>
-          {([['quote', 'Request a quote'], ['message', 'Send a message']] as const).map(([value, label]) => (
+          {([['quote', 'Request a Free Proposal'], ['message', 'Send a Message']] as const).map(([value, label]) => (
             <label key={value} className="flex-1 cursor-pointer">
               <input type="radio" name="kind" value={value} checked={kind === value} onChange={() => { setKind(value); setErrors({}); setFailure('') }} className="peer sr-only" />
               <span className="block px-4 py-4 text-center font-medium transition-colors duration-300 peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4">{label}</span>
@@ -133,20 +133,20 @@ export default function EnquiryForm({ switchable = false, defaultService = '' }:
       </div>
 
       <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2">
-        {field('name', 'Your name', <input {...bind('name')} type="text" autoComplete="name" maxLength={100} required />)}
-        {field('phone', 'Phone', <input {...bind('phone')} type="tel" autoComplete="tel" maxLength={15} required />)}
-        {field('email', 'Email', <input {...bind('email')} type="email" autoComplete="email" maxLength={200} required={!quote} />, quote)}
+        {field('name', 'Full name', <input {...bind('name')} placeholder="Your full name" type="text" autoComplete="name" maxLength={100} required />)}
+        {field('phone', 'Phone number', <input {...bind('phone')} placeholder="+91 XXXXX XXXXX" type="tel" autoComplete="tel" maxLength={15} required />)}
+        {field('email', 'Email address', <input {...bind('email')} placeholder="you@company.com" type="email" autoComplete="email" maxLength={200} required={!quote} />, quote)}
         {quote
-          ? field('service', 'Service', (
+          ? field('service', 'Service type', (
               <select {...bind('service')} required>
-                <option value="">Choose a service</option>
+                <option value="">Select a service...</option>
                 {serviceOptions.map((s) => <option key={s}>{s}</option>)}
               </select>
             ))
-          : field('company', 'Company', <input {...bind('company')} type="text" autoComplete="organization" maxLength={100} />, true)}
+          : field('company', 'Company', <input {...bind('company')} placeholder="Your company name" type="text" autoComplete="organization" maxLength={100} />, true)}
         <div className="sm:col-span-2">
-          {field('message', quote ? 'Project details' : 'Message', (
-            <textarea {...bind('message')} rows={4} maxLength={2000} required={quote} style={{ resize: 'vertical' }} placeholder={quote ? 'Size, quantity, material, location and the date you need it' : ''} />
+          {field('message', 'Message / Brief', (
+            <textarea {...bind('message')} rows={4} maxLength={2000} required={quote} style={{ resize: 'vertical' }} placeholder="Tell us about your campaign — geography, duration, target audience, budget range..." />
           ), !quote)}
         </div>
       </div>
@@ -159,7 +159,7 @@ export default function EnquiryForm({ switchable = false, defaultService = '' }:
 
       <div className="mt-11 flex flex-wrap items-center gap-x-8 gap-y-5">
         <button type="submit" className="btn w-full sm:w-auto sm:min-w-[230px]" disabled={status === 'sending'}>
-          <span>{status === 'sending' ? 'Sending' : quote ? 'Request a quote' : 'Send message'}</span><Arrow />
+          <span>{status === 'sending' ? 'Sending...' : quote ? 'Get a Free Quote' : 'Send Message'}</span><Arrow />
         </button>
         {whatsapp && (
           <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="link"><span>Send on WhatsApp instead</span><Arrow /></a>

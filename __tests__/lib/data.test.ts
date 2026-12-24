@@ -2,72 +2,120 @@ import { describe, it, expect } from 'vitest'
 import {
   navLinks,
   services,
-  projects,
-  reasons,
-  processSteps,
-  serviceOptions,
   stats,
   brands,
   timeline,
+  values,
+  servicesDetailed,
+  processSteps,
+  serviceOptions,
+  mediaCategories,
+  footerServices,
 } from '@/lib/data'
 
-const filled = (...values: string[]) => values.forEach((v) => expect(v.trim()).toBeTruthy())
-
 describe('lib/data – navLinks', () => {
+  it('has at least one link', () => expect(navLinks.length).toBeGreaterThan(0))
   it('every link has href and label', () => {
-    expect(navLinks.length).toBeGreaterThan(0)
-    navLinks.forEach((l) => filled(l.href, l.label))
+    navLinks.forEach((l) => {
+      expect(l.href).toBeTruthy()
+      expect(l.label).toBeTruthy()
+    })
   })
 })
 
 describe('lib/data – services', () => {
-  it('covers the five services', () => expect(services).toHaveLength(5))
-  it('slugs are unique and URL-safe', () => {
-    expect(new Set(services.map((s) => s.slug)).size).toBe(services.length)
-    services.forEach((s) => expect(s.slug).toMatch(/^[a-z0-9-]+$/))
-  })
-  it('every service has copy, lists and a described image', () => {
+  it('has entries', () => expect(services.length).toBeGreaterThan(0))
+  it('every service has title, desc', () => {
     services.forEach((s) => {
-      filled(s.title, s.summary, s.desc, s.image.alt)
-      expect(s.includes.length).toBeGreaterThan(0)
-      expect(s.formats.length).toBeGreaterThan(0)
+      expect(s.title).toBeTruthy()
+      expect(s.desc).toBeTruthy()
     })
   })
-  it('every service can be chosen in the enquiry form', () => {
-    services.forEach((s) => expect(serviceOptions).toContain(s.title))
-  })
 })
 
-describe('lib/data – projects', () => {
-  it('slugs are unique', () => {
-    expect(new Set(projects.map((p) => p.slug)).size).toBe(projects.length)
-  })
-  it('every project belongs to a real service and has a described image', () => {
-    const slugs = services.map((s) => s.slug)
-    projects.forEach((p) => {
-      filled(p.title, p.desc, p.image.alt)
-      expect(slugs).toContain(p.service)
+describe('lib/data – stats', () => {
+  it('has exactly 4 stats', () => expect(stats.length).toBe(4))
+  it('every stat has value and label', () => {
+    stats.forEach((s) => {
+      expect(s.value).toBeTruthy()
+      expect(s.label).toBeTruthy()
     })
   })
-  it('every service has at least one project, so no filter is empty', () => {
-    services.forEach((s) => expect(projects.some((p) => p.service === s.slug)).toBe(true))
+})
+
+describe('lib/data – brands', () => {
+  it('has at least 10 brands', () => expect(brands.length).toBeGreaterThanOrEqual(10))
+  it('every brand is a non-empty string', () => {
+    brands.forEach((b) => expect(b.length).toBeGreaterThan(0))
   })
 })
 
-describe('lib/data – process and reasons', () => {
-  it('every entry has title and desc', () => {
-    expect(processSteps.length).toBeGreaterThan(0)
-    expect(reasons.length).toBeGreaterThan(0)
-    ;[...processSteps, ...reasons].forEach((e) => filled(e.title, e.desc))
+describe('lib/data – timeline', () => {
+  it('has entries', () => expect(timeline.length).toBeGreaterThan(0))
+  it('every event has year, title, desc', () => {
+    timeline.forEach((e) => {
+      expect(e.year).toBeTruthy()
+      expect(e.title).toBeTruthy()
+      expect(e.desc).toBeTruthy()
+    })
   })
 })
 
-describe('lib/data – company record', () => {
-  it('has complete entries', () => {
-    expect(stats).toHaveLength(4)
-    expect(brands.length).toBeGreaterThanOrEqual(10)
-    stats.forEach((s) => filled(s.value, s.label))
-    brands.forEach((b) => filled(b))
-    timeline.forEach((e) => filled(e.year, e.title, e.desc))
+describe('lib/data – values', () => {
+  it('has entries', () => expect(values.length).toBeGreaterThan(0))
+  it('every value has title, desc', () => {
+    values.forEach((v) => {
+      expect(v.title).toBeTruthy()
+      expect(v.desc).toBeTruthy()
+    })
+  })
+})
+
+describe('lib/data – servicesDetailed', () => {
+  it('has entries', () => expect(servicesDetailed.length).toBeGreaterThan(0))
+  it('every service has features array', () => {
+    servicesDetailed.forEach((s) => {
+      expect(Array.isArray(s.features)).toBe(true)
+      expect(s.features.length).toBeGreaterThan(0)
+    })
+  })
+})
+
+describe('lib/data – processSteps', () => {
+  it('has entries', () => expect(processSteps.length).toBeGreaterThan(0))
+  it('every step has step, title, desc', () => {
+    processSteps.forEach((p) => {
+      expect(p.step).toBeTruthy()
+      expect(p.title).toBeTruthy()
+      expect(p.desc).toBeTruthy()
+    })
+  })
+})
+
+describe('lib/data – serviceOptions', () => {
+  it('has entries', () => expect(serviceOptions.length).toBeGreaterThan(0))
+})
+
+describe('lib/data – mediaCategories', () => {
+  it('has entries', () => expect(mediaCategories.length).toBeGreaterThan(0))
+  it('every category has photos array', () => {
+    mediaCategories.forEach((c) => {
+      expect(Array.isArray(c.photos)).toBe(true)
+    })
+  })
+})
+
+describe('lib/data – footerServices', () => {
+  it('has entries', () => expect(footerServices.length).toBeGreaterThan(0))
+})
+
+describe('lib/data – links between services, gallery and form', () => {
+  const slugs = servicesDetailed.map((s) => s.slug)
+  it('compact services and gallery categories point at a detailed service', () => {
+    services.forEach((s) => expect(slugs).toContain(s.slug))
+    mediaCategories.forEach((c) => expect(slugs).toContain(c.id))
+  })
+  it('every detailed service can be preselected in the form', () => {
+    servicesDetailed.forEach((s) => expect(serviceOptions).toContain(s.option))
   })
 })

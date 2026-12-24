@@ -10,8 +10,8 @@ export const FOUNDED        = '1965'
 export const SITE_URL       = process.env.NEXT_PUBLIC_SITE_URL || 'https://upendrapublicity.com'
 export const EMAIL          = process.env.NEXT_PUBLIC_EMAIL || 'info@upendrapublicity.com'
 export const CITY           = 'Chhatrapati Sambhajinagar'
-export const ADDRESS        = 'Chhatrapati Sambhajinagar, Maharashtra\u00a0431001'
-export const OFFICE_HOURS   = 'Monday to Saturday, 9:30 am to 6:30 pm'
+export const ADDRESS        = 'Chhatrapati Sambhajinagar, Maharashtra –\u00a0431001'
+export const OFFICE_HOURS   = 'Mon–Sat: 9:30 AM – 6:30 PM'
 
 const rawPhone = process.env.NEXT_PUBLIC_PHONE_NUMBER || ''
 /** Empty until a real number is configured; components then show a placeholder. */
@@ -22,7 +22,7 @@ const rawWhatsApp = process.env.NEXT_PUBLIC_WHATSAPP_PHONE || ''
 export const WHATSAPP_PHONE = isRealNumber(rawWhatsApp) ? digits(rawWhatsApp) : ''
 
 /** wa.me link with a pre-filled message, or '' when no number is configured. */
-export const whatsappUrl = (message = `Hello, I would like to enquire about a job with ${COMPANY_NAME}.`) =>
+export const whatsappUrl = (message = `Hello, I'm interested in outdoor advertising with ${COMPANY_NAME}.`) =>
   WHATSAPP_PHONE ? `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}` : ''
 
 export const MAPS_EMBED_URL =

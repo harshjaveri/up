@@ -60,7 +60,7 @@ export default function Navbar() {
             {COMPANY_NAME}
           </Link>
           <div className="flex items-center gap-7 md:gap-10">
-            <Link href="/contact" onClick={() => setOpen(false)} className="link link--quiet !hidden sm:!inline-flex">Request a quote</Link>
+            <Link href="/contact" onClick={() => setOpen(false)} className="link link--quiet !hidden sm:!inline-flex">Get a Quote</Link>
             <button
               ref={toggle}
               type="button"

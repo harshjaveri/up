@@ -1,64 +1,70 @@
 import type { StaticImageData } from 'next/image'
 
+// ── Navigation ──
 export interface NavLink {
   href: string
   label: string
 }
 
+// ── Home Page ──
 export interface Picture {
-  src: StaticImageData
+  src: StaticImageData | string
   alt: string
 }
 
-// ── Services ──
 export interface Service {
   slug: string
   title: string
-  /** One line, used in the home page index */
-  summary: string
   desc: string
-  includes: string[]
-  formats: string[]
+}
+
+export interface ServiceDetailed extends Service {
+  /** Matching entry in serviceOptions, for prefilled quotes */
+  option: string
   image: Picture
+  tag?: string
+  features: string[]
+  locations: string
 }
 
-// ── Projects ──
-export interface Project {
-  slug: string
-  title: string
-  /** Service slug, used by the gallery filter */
-  service: string
-  desc: string
-  image: Picture
-  /** Leave empty until confirmed: the page then shows "To be added" */
-  client: string
-  location: string
-  year: string
-}
-
-export interface ProcessStep {
-  title: string
-  desc: string
-}
-
-export interface Reason {
-  title: string
-  desc: string
-}
-
-// ── Company record (see showCompanyRecord in lib/data.ts) ──
 export interface Stat {
   value: string
   label: string
 }
 
+// ── About Page ──
 export interface TimelineEvent {
   year: string
   title: string
   desc: string
 }
 
-// ── Enquiry forms ──
+export interface Value {
+  title: string
+  desc: string
+}
+
+// ── Services Page ──
+export interface ProcessStep {
+  step: string
+  title: string
+  desc: string
+}
+
+// ── Media Page ──
+export interface MediaPhoto {
+  src: string
+  location: string
+}
+
+export interface MediaCategory {
+  id: string
+  title: string
+  count: number
+  photos: MediaPhoto[]
+}
+
+// ── Contact Form ──
 export type EnquiryKind = 'quote' | 'message'
 
 export interface ContactFormData {
@@ -74,7 +80,7 @@ export interface ContactFormErrors {
   [key: string]: string
 }
 
-// ── API responses ──
+// ── API Responses ──
 export interface ApiResponse<T = undefined> {
   success: boolean
   message: string

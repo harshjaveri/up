@@ -4,12 +4,12 @@ import './globals.css'
 import ClientProviders from '@/components/ClientProviders'
 import Footer from '@/components/Footer'
 import WhatsAppFloat from '@/components/WhatsAppFloat'
-import { CITY, COMPANY_NAME, SITE_URL } from '@/lib/constants'
+import { COMPANY_NAME, SITE_URL } from '@/lib/constants'
 
 const sans = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-sans', display: 'swap' })
 
-const title = `${COMPANY_NAME}: outdoor advertising and large-format printing`
-const description = `Hoardings, banners, posters, large-format printing and architectural drawing prints from ${COMPANY_NAME}, ${CITY}.`
+const title = 'Upendra Publicity – Maharashtra\'s Premier Outdoor Advertising Agency'
+const description = 'From Chhatrapati Sambhajinagar to every corner of Maharashtra. 60+ years of outdoor advertising excellence — hoardings, railway ads, mall ads, highway & airport advertising.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
